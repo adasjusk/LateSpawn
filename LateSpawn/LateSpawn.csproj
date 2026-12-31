@@ -2,7 +2,7 @@
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
-    <ManagedDir>C:\Users\Adas\Desktop\Managed</ManagedDir>
+    <ManagedDir Condition=" '$(ManagedDir)' == '' ">C:\Users\Adas\Desktop\Managed</ManagedDir>
     <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">x64</Platform>
     <PlatformTarget>x64</PlatformTarget>
@@ -40,6 +40,9 @@
     </Reference>
     <Reference Include="Assembly-CSharp">
       <HintPath>$(ManagedDir)\Assembly-CSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Assembly-CSharp-firstpass">
+      <HintPath>$(ManagedDir)\Assembly-CSharp-firstpass.dll</HintPath>
     </Reference>
     <Reference Include="Mirror">
       <HintPath>$(ManagedDir)\Mirror.dll</HintPath>
@@ -86,8 +89,20 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Config.cs" />
     <Compile Include="LateSpawn.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <!-- game code since 15.0 -->
+  <ItemGroup Condition="Exists('$(ManagedDir)/Northwood.SCPSL.dll')">
+    <Reference Include="Northwood.SCPSL">
+      <HintPath>$(ManagedDir)\Northwood.SCPSL.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="DigitalDust">
+      <HintPath>$(ManagedDir)\DigitalDust.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
